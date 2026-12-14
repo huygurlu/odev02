@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buluta İlk Adım | Ödev 02</title>
+  <meta name="description" content="AWS VPC, Route 53 ve statik site yayınlama üzerine kısa notlar.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav">
+      <span class="logo">☁ Buluta İlk Adım</span>
+      <ul>
+        <li><a href="#vpc">VPC</a></li>
+        <li><a href="#dns">Route 53</a></li>
+        <li><a href="#yayin">Yayınlama</a></li>
+      </ul>
+    </nav>
+    <div class="hero-text">
+      <p class="eyebrow">Bulut Teknolojileri Eğitimi · Ödev 02</p>
+      <h1>Sunucusuz bir projeyi buluta taşımak</h1>
+      <p>Bu site, sunucu kurmadan ücretsiz ve güvenli şekilde yayınlanmış basit bir statik web sitesidir.
+         Ödevde araştırdığım üç konuyu kısa notlarla özetliyor.</p>
+      <div id="https-durum" class="badge">Bağlantı kontrol ediliyor…</div>
+    </div>
+  </header>
+
+  <main>
+    <section id="vpc" class="card">
+      <h2>1. AWS VPC ve On-Premise</h2>
+      <p>VPC, kurum içi veri merkezindeki ağ yapısının buluttaki sanal karşılığıdır.
+         Mantık aynıdır; fark, donanımın kimde olduğu ve kurulumun ne kadar sürdüğüdür.</p>
+      <div class="grid">
+        <div class="mini">
+          <h3>On-Premise</h3>
+          <ul>
+            <li>VLAN ile segmentasyon</li>
+            <li>Router / L3 switch ile yönlendirme</li>
+            <li>Donanım firewall</li>
+            <li>Haftalar süren kurulum</li>
+          </ul>
+        </div>
+        <div class="mini">
+          <h3>AWS VPC</h3>
+          <ul>
+            <li>Public / private subnet</li>
+            <li>Route table + Internet / NAT Gateway</li>
+            <li>Security Group + Network ACL</li>
+            <li>Dakikalar içinde kurulum</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="dns" class="card">
+      <h2>2. Route 53 ve DNS</h2>
+      <p>DNS, alan adını IP adresine çeviren internetin rehberidir. Route 53 ise bu rehberi
+         AWS üzerinde yönetir: alan adı kaydı, DNS kayıtları, sağlık kontrolü ve akıllı yönlendirme.</p>
+      <ol class="steps">
+        <li><span>1</span>Tarayıcıya adres yazılır</li>
+        <li><span>2</span>Çözümleyici root → TLD sunucularına sorar</li>
+        <li><span>3</span>Yetkili sunucu (Route 53) IP adresini döner</li>
+        <li><span>4</span>Tarayıcı IP'ye HTTPS ile bağlanır</li>
+      </ol>
+    </section>
+
+    <section id="yayin" class="card">
+      <h2>3. Bu site nasıl yayınlandı?</h2>
+      <table>
+        <thead>
+          <tr><th>Adım</th><th>Açıklama</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Platform</td><td>GitHub Pages (ücretsiz, statik site barındırma)</td></tr>
+          <tr><td>Teknoloji</td><td>HTML + CSS, küçük bir JavaScript kontrolü</td></tr>
+          <tr><td>Güvenlik</td><td>Otomatik TLS sertifikası, "Enforce HTTPS" açık</td></tr>
+          <tr><td>Maliyet</td><td>0 TL — sunucu yok, abonelik yok</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>Hande · Bulut Teknolojileri Eğitimi · 2026</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

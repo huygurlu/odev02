@@ -1,0 +1,88 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy: #0f1e3d;
+  --blue: #2563eb;
+  --sky: #e8f0fe;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --ok: #15803d;
+  --warn: #b45309;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  background: #f5f7fb;
+  line-height: 1.6;
+}
+
+.hero {
+  background: linear-gradient(135deg, var(--navy), #1e3a8a);
+  color: #fff;
+  padding: 24px 6vw 72px;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.logo { font-weight: 700; font-size: 1.1rem; }
+.nav ul { list-style: none; display: flex; gap: 20px; }
+.nav a { color: #cbd5e1; text-decoration: none; }
+.nav a:hover { color: #fff; }
+
+.hero-text { max-width: 680px; margin-top: 56px; }
+.eyebrow { color: #93c5fd; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; }
+.hero h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.2; margin: 10px 0 16px; }
+.hero p { color: #dbeafe; }
+
+.badge {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .15);
+  font-weight: 600;
+}
+.badge.ok { background: #dcfce7; color: var(--ok); }
+.badge.warn { background: #fef3c7; color: var(--warn); }
+
+main {
+  max-width: 900px;
+  margin: -40px auto 0;
+  padding: 0 5vw 48px;
+  display: grid;
+  gap: 24px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: 0 4px 18px rgba(15, 30, 61, .08);
+}
+.card h2 { color: var(--navy); margin-bottom: 10px; }
+.card p { margin-bottom: 16px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.mini { background: var(--sky); border-radius: 10px; padding: 18px; }
+.mini h3 { color: var(--blue); margin-bottom: 8px; }
+.mini ul { padding-left: 18px; }
+
+.steps { list-style: none; display: grid; gap: 10px; }
+.steps li { display: flex; align-items: center; gap: 12px; }
+.steps span {
+  flex: 0 0 32px; height: 32px; border-radius: 50%;
+  background: var(--blue); color: #fff;
+  display: grid; place-items: center; font-weight: 700;
+}
+
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e7eb; }
+th { background: var(--sky); color: var(--navy); }
+
+footer { text-align: center; color: var(--muted); padding: 24px; font-size: .9rem; }
